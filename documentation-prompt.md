@@ -33,7 +33,7 @@ A single reference page covering all 7 CRs. For each CR include:
    Do NOT exhaustively list every Helm value. For the full list of
    supported values, link to the upstream chart documentation:
    - Dex: https://github.com/dexidp/helm-charts
-   - PostgreSQL: https://github.com/bitnami/charts/tree/main/bitnami/postgresql
+   - PostgreSQL: helm-charts/postgresql/README.md (this repository's own chart)
    - Prometheus: https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus
    - Kube State Metrics: https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-state-metrics
    - OpenCost: https://github.com/opencost/opencost-helm-chart
@@ -86,13 +86,11 @@ Each guide is a separate page titled "Deploying <Component>". Include:
             port: 5556
 
 #### 2. Postgres
-- Purpose: Production-ready PostgreSQL (Bitnami chart)
-- Helm chart: postgresql (app v17.6.0)
-- Key areas: `architecture` (standalone/replication), `auth` (credentials,
-  existingSecret), `primary.persistence`, `primary.resources`,
-  `readReplicas`, `metrics`, `backup`
-- Defaults: architecture=standalone, persistence.size=8Gi,
-  readReplicas.replicaCount=0
+- Purpose: one PostgreSQL server on Red Hat's hardened image (this repository's chart)
+- Helm chart: postgresql (app v18.7)
+- Key areas: `auth` (credentials, existingSecret), `primary.persistence`,
+  `primary.resources`, `primary.extraVolumes`
+- Defaults: persistence.size=8Gi; replication, metrics and backup are refused
 
 #### 3. Prometheus
 - Purpose: Metrics collection, storage, and alerting

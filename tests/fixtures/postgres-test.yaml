@@ -3,22 +3,15 @@ kind: Postgres
 metadata:
   name: postgres-test
 spec:
-  image:
-    registry: ghcr.io
-    repository: stakater/public/mto/postgresql
-    tag: "18.2"
+  # The chart's own image (Red Hat's hi/postgresql, by digest) and security
+  # context (restricted pod security, read-only root filesystem).
   auth:
-    enablePostgresUser: true
     postgresPassword: "test-password"
     username: "testuser"
     password: "testpass"
     database: "testdb"
   primary:
     persistence:
-      enabled: false
-    podSecurityContext:
-      enabled: false
-    containerSecurityContext:
       enabled: false
     resources:
       limits:
@@ -27,13 +20,3 @@ spec:
       requests:
         cpu: 100m
         memory: 128Mi
-    service:
-      type: ClusterIP
-      ports:
-        postgresql: 5432
-  readReplicas:
-    replicaCount: 0
-  metrics:
-    enabled: false
-  networkPolicy:
-    enabled: false

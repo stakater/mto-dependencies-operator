@@ -1,0 +1,19 @@
+{{- if .Values.primary.networkPolicy.enabled }}
+# PostgreSQL's port in, nothing out: a database server opens no connections.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "postgresql.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "postgresql.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "postgresql.selectorLabels" . | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports:
+        - port: {{ .Values.containerPorts.postgresql }}
+  egress: []
+{{- end }}

@@ -124,13 +124,16 @@ help: ## Display this help.
 ##@ Testing
 
 .PHONY: lint
+# A chart that needs values to render (a password) ships ci/lint-values.yaml,
+# chart-testing's convention.
 lint: lint-crds ## Lint all helm charts by templating them
 	@echo "Linting helm charts..."
 	@for chart in helm-charts/*/; do \
 		chart_name=$$(basename $$chart); \
 		echo "✓ Linting $$chart_name chart..."; \
-		helm template $$chart_name $$chart > /dev/null || exit 1; \
-		helm lint $$chart || exit 1; \
+		values=""; [ -f $$chart/ci/lint-values.yaml ] && values="-f $$chart/ci/lint-values.yaml"; \
+		helm template $$chart_name $$chart $$values > /dev/null || exit 1; \
+		helm lint $$chart $$values || exit 1; \
 	done
 	@echo "✓ All helm charts linted successfully!"
 
@@ -195,6 +198,10 @@ test-kube-state-metrics: ## Run only KubeStateMetrics integration test
 .PHONY: test-postgres
 test-postgres: ## Run only Postgres integration test
 	./tests/run_tests.sh postgres
+
+.PHONY: test-postgres-upgrade
+test-postgres-upgrade: helm-operator ## Upgrade MTO's PostgreSQL from the Bitnami chart to the Red Hat hardened image chart, on a throwaway kind cluster
+	HELM_OPERATOR=$(HELM_OPERATOR) ./tests/upgrade/test_postgres_from_bitnami.sh
 
 .PHONY: test-opencost
 test-opencost: ## Run only OpenCost integration test
