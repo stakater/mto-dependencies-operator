@@ -26,23 +26,22 @@ All Custom Resources belong to the API group `dependencies.tenantoperator.stakat
 
 ## Postgres
 
-**Kind:** `Postgres` | Production-ready PostgreSQL database (Bitnami chart, app v17.6.0).
+**Kind:** `Postgres` | One PostgreSQL server on Red Hat's hardened image (`registry.access.redhat.com/hi/postgresql`, PostgreSQL 18.7, pinned by digest).
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| `architecture` | string | `standalone` | `standalone` or `replication` |
-| `auth.postgresPassword` | string | — | Password for the `postgres` admin user |
-| `auth.username` | string | — | Custom user to create |
-| `auth.password` | string | — | Password for the custom user |
-| `auth.database` | string | — | Default database to create |
-| `auth.existingSecret` | string | — | Use an existing Secret for credentials |
-| `primary.persistence.enabled` | bool | `true` | Enable persistent storage |
-| `primary.persistence.size` | string | `8Gi` | PVC size for the primary instance |
-| `primary.resources` | object | `{}` | CPU/memory requests and limits |
-| `readReplicas.replicaCount` | int | `1` | Number of read replicas (only used when `architecture: replication`) |
-| `metrics.enabled` | bool | `false` | Enable Prometheus metrics exporter |
+| `auth.username` | string | `postgres` | The server's role: PostgreSQL's bootstrap superuser |
+| `auth.password` | string | — | Its password (when `username` is not `postgres`) |
+| `auth.postgresPassword` | string | — | Its password when `username` is `postgres` |
+| `auth.database` | string | the username | The database to create |
+| `auth.existingSecret` | string | — | A Secret with the password, under `auth.secretKeys.userPasswordKey` (`password`) or `adminPasswordKey` (`postgres-password`) |
+| `primary.persistence.enabled` | bool | `true` | Persistent storage |
+| `primary.persistence.size` | string | `8Gi` | Volume size |
+| `primary.resources` | object | `{}` | CPU and memory requests and limits |
+| `primary.extraVolumes`, `primary.extraVolumeMounts` | list | `[]` | For example init scripts at `/docker-entrypoint-initdb.d` |
+| `image.registry` | string | `registry.access.redhat.com` | Change it to pull from a mirror; the digest is kept |
 
-> For all supported values, see the [Bitnami PostgreSQL chart documentation](https://github.com/bitnami/charts/tree/main/bitnami/postgresql).
+`global.postgresql.auth` takes precedence over `auth`, as in the Bitnami chart this replaces. Bitnami features this chart does not have (`architecture: replication`, `metrics`, `backup`, `tls`, `ldap`, configuration files) are refused with an error. All values: [helm-charts/postgresql/values.yaml](../helm-charts/postgresql/values.yaml).
 
 ---
 

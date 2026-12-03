@@ -1,0 +1,30 @@
+# The Postgres resource's spec exactly as tenant-operator writes it
+# (stakater-ab/tenant-operator pkg/constants/embedded/postgres.yaml, rendered).
+global:
+  postgresql:
+    auth:
+      username: mto
+      database: mto
+      password: secretref+k8s://v1/Secret/multi-tenant-operator/tenant-operator-postgresql/POSTGRESQL_PASSWORD
+      existingSecret: tenant-operator-postgresql
+      secretKeys:
+        userPasswordKey: POSTGRESQL_PASSWORD
+        adminPasswordKey: POSTGRESQL_POSTGRES_PASSWORD
+primary:
+  resourcesPreset: "none"
+  resources:
+    requests: {cpu: 100m, memory: 128Mi, ephemeral-storage: 50Mi}
+    limits: {cpu: "2", memory: 4Gi, ephemeral-storage: 2Gi}
+  extraVolumeMounts:
+    - name: empty-dir
+      mountPath: /var/run/postgresql
+    - name: initdb-scripts
+      mountPath: /docker-entrypoint-initdb.d
+  extraVolumes:
+    - name: initdb-scripts
+      secret:
+        secretName: tenant-operator-postgresql
+        items:
+          - key: initdb.sh
+            path: initdb.sh
+fullnameOverride: tenant-operator-postgresql
