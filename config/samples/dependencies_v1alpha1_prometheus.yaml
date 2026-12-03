@@ -821,10 +821,10 @@ spec:
     hostAliases: []
     hostNetwork: false
     image:
-      digest: sha256:80d806893864dffd45dedce2b4ec32048e4539491e9fdaf64b7f53d2ab193051
+      digest: ""
       pullPolicy: IfNotPresent
-      repository: ghcr.io/stakater/ubi/prometheus
-      tag: v3.16.0-8
+      repository: quay.io/prometheus/prometheus
+      tag: ""
     ingress:
       annotations: {}
       enabled: false

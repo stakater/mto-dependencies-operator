@@ -27,10 +27,10 @@ spec:
   https:
     enabled: false
   image:
-    digest: sha256:fd1a31eb6f6a3a61c896ba2a07bb57001a059dddb3e070323f2e1f9980e0e675
+    digest: ""
     pullPolicy: IfNotPresent
-    repository: ghcr.io/stakater/ubi/dex
-    tag: v2.46.1-7
+    repository: ghcr.io/dexidp/dex
+    tag: ""
   imagePullSecrets: []
   ingress:
     annotations: {}
