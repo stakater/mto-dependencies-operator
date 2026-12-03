@@ -1,11 +1,12 @@
 # Default values for kube-state-metrics.
 prometheusScrape: true
 image:
-  registry: registry.k8s.io
-  repository: kube-state-metrics/kube-state-metrics
-  # If unset use v + .Charts.appVersion
-  tag: ""
-  sha: ""
+  # Stakater Hardened Images: rebuilt from source on Red Hat UBI, scanned,
+  # tested and signed (https://stakater.github.io/hardened-images/).
+  registry: ghcr.io
+  repository: stakater/ubi/kube-state-metrics
+  tag: "v2.20.0-6"
+  sha: "sha256:781a731f3da942c328eab5c00d84e3e08b3bd361e099590ece780b494f96341e"
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
