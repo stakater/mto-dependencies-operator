@@ -83,8 +83,8 @@ spec:
         fullImageName: null
         pullPolicy: IfNotPresent
         registry: ghcr.io
-        repository: opencost/opencost
-        tag: 1.117.3@sha256:09fae89c4544ec2a891e2902e88ce3137d7032c6edbe0fd97441aaee7bdbea54
+        repository: stakater/ubi/opencost
+        tag: v1.121.5-11@sha256:c08c378469e7c1a10712ef17e7a7b5aea00e2200415631f04ad22426cbba5e45
       livenessProbe:
         enabled: true
         failureThreshold: 3

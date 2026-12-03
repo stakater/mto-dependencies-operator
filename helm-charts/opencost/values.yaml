@@ -139,10 +139,12 @@ opencost:
     image:
       # -- Exporter container image registry
       registry: ghcr.io
-      # -- Exporter container image name
-      repository: opencost/opencost
+      # -- Exporter container image name. Stakater Hardened Images: rebuilt from
+      # source on Red Hat UBI, scanned, tested and signed
+      # (https://stakater.github.io/hardened-images/).
+      repository: stakater/ubi/opencost
       # -- Exporter container image tag
-      tag: "1.117.3@sha256:09fae89c4544ec2a891e2902e88ce3137d7032c6edbe0fd97441aaee7bdbea54"
+      tag: "v1.121.5-11@sha256:c08c378469e7c1a10712ef17e7a7b5aea00e2200415631f04ad22426cbba5e45"
       # -- Exporter container image pull policy
       pullPolicy: IfNotPresent
       # -- Override the full image name for development purposes

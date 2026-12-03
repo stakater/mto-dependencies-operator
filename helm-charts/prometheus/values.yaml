@@ -190,11 +190,12 @@ server:
   ## Prometheus server container image
   ##
   image:
-    repository: quay.io/prometheus/prometheus
-    # if not set appVersion field from Chart.yaml is used
-    tag: ""
+    # Stakater Hardened Images: rebuilt from source on Red Hat UBI, with its web
+    # UI, scanned, tested and signed (https://stakater.github.io/hardened-images/).
+    repository: ghcr.io/stakater/ubi/prometheus
+    tag: "v3.16.0-8"
     # When digest is set to a non-empty value, images will be pulled by digest (regardless of tag value).
-    digest: ""
+    digest: "sha256:80d806893864dffd45dedce2b4ec32048e4539491e9fdaf64b7f53d2ab193051"
     pullPolicy: IfNotPresent
 
   ## Prometheus server command

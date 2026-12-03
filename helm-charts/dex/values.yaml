@@ -11,16 +11,18 @@ commonLabels: {}
 
 image:
   # -- Name of the image repository to pull the container image from.
-  repository: ghcr.io/stakater/public/mto/dex
+  # Stakater Hardened Images: Dex rebuilt from source on Red Hat UBI, scanned,
+  # tested and signed (https://stakater.github.io/hardened-images/).
+  repository: ghcr.io/stakater/ubi/dex
 
   # -- [Image pull policy](https://kubernetes.io/docs/concepts/containers/images/#updating-images) for updating already existing images on a node.
   pullPolicy: IfNotPresent
 
   # -- Image tag override for the default value (chart appVersion).
-  tag: "2.44.0"
+  tag: "v2.46.1-7"
 
   # -- When digest is set to a non-empty value, images will be pulled by digest (regardless of tag value).
-  digest: ""
+  digest: "sha256:fd1a31eb6f6a3a61c896ba2a07bb57001a059dddb3e070323f2e1f9980e0e675"
 
 # -- Reference to one or more secrets to be used when [pulling images](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/#create-a-pod-that-uses-your-secret) (from private registries).
 imagePullSecrets: []
