@@ -60,6 +60,8 @@ spec:
     name: kube-state-metrics
   - image: ghcr.io/stakater/ubi/prometheus@sha256:80d806893864dffd45dedce2b4ec32048e4539491e9fdaf64b7f53d2ab193051
     name: prometheus
+  - image: ghcr.io/stakater/ubi/prometheus-config-reloader@sha256:81d6165f3645559260a6bc76695c2d227270c339353537459ff9ef53150fab61
+    name: prometheus-config-reloader
   - image: ghcr.io/stakater/ubi/opencost@sha256:c08c378469e7c1a10712ef17e7a7b5aea00e2200415631f04ad22426cbba5e45
     name: opencost
   version: 0.0.0

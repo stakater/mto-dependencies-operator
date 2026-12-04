@@ -56,8 +56,13 @@ configmapReload:
     ## configmap-reload container image
     ##
     image:
-      repository: quay.io/prometheus-operator/prometheus-config-reloader
-      tag: v0.85.0
+      # Stakater Hardened Images: rebuilt from source on Red Hat UBI, scanned,
+      # tested and signed (https://stakater.github.io/hardened-images/).
+      repository: ghcr.io/stakater/ubi/prometheus-config-reloader
+      # Digest in the tag, not in digest: a digest here would win over a caller's
+      # own repository and tag (finops-operator sets quay.io + v0.86.1), making a
+      # reference that does not exist. A caller's tag replaces this one whole.
+      tag: "v0.95.2-1@sha256:81d6165f3645559260a6bc76695c2d227270c339353537459ff9ef53150fab61"
       # When digest is set to a non-empty value, images will be pulled by digest (regardless of tag value).
       digest: ""
       pullPolicy: IfNotPresent
