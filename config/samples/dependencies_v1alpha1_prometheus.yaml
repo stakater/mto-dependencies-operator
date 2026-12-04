@@ -173,8 +173,8 @@ spec:
       image:
         digest: ""
         pullPolicy: IfNotPresent
-        repository: quay.io/prometheus-operator/prometheus-config-reloader
-        tag: v0.85.0
+        repository: ghcr.io/stakater/ubi/prometheus-config-reloader
+        tag: v0.95.2-1@sha256:81d6165f3645559260a6bc76695c2d227270c339353537459ff9ef53150fab61
       livenessProbe:
         httpGet:
           path: /healthz
