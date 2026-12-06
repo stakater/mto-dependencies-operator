@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>MTO Console</title>
+    <link rel="stylesheet" href="{{ url .ReqPath "/static/main.css" }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url .ReqPath "/static/img/mto-key-icon.svg" }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+{{ template "branding_panel.html" . }}
+
+        <!-- Right Panel - Approval Form -->
+        <div class="right-panel">
+            <div class="login-card">
+                <div class="mto-header">
+                    <div class="mto-header-icon">
+                        <img src="{{ url .ReqPath "/static/img/mto-key-icon.svg" }}" alt="MTO">
+                    </div>
+                    <span class="mto-header-title">MTO Console</span>
+                </div>
+
+                <h2 class="login-title">Grant Access</h2>
+
+                <div class="approval-info">
+                    <p style="margin-bottom: 1.5rem; color: #374151;">
+                        Grant <span class="client-name">{{ .Client }}</span> access to your account?
+                    </p>
+
+                    {{ if .Scopes }}
+                    <div style="background: #f9fafb; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem;">
+                        <p style="margin: 0 0 0.5rem 0; font-size: 0.875rem; font-weight: 500; color: #6b7280;">
+                            Requested permissions:
+                        </p>
+                        <ul class="scope-list">
+                            {{ range .Scopes }}
+                            <li>{{ . }}</li>
+                            {{ end }}
+                        </ul>
+                    </div>
+                    {{ end }}
+                </div>
+
+                <form method="POST">
+                    <input type="hidden" name="req" value="{{ .AuthReqID }}">
+
+                    <div class="approval-actions">
+                        <button type="submit" name="approval" value="approve" class="btn btn-primary">Allow</button>
+                        <button type="submit" name="approval" value="reject" class="btn btn-secondary">Deny</button>
+                    </div>
+                </form>
+            </div>
+{{ template "footer.html" . }}
+        </div>
+    </div>
+</body>
+</html>

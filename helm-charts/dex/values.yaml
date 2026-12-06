@@ -65,6 +65,13 @@ config: {}
 
 # -- Additional storage [volumes](https://kubernetes.io/docs/concepts/storage/volumes/).
 # See the [API reference](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#volumes-1) for details.
+# -- MTO's login theme (files/mto-theme: templates, styles, images), mounted
+# file by file over the image's own web files at /srv/dex/web, with
+# DEX_FRONTEND_DIR pointing Dex at them. The Dex image runs unchanged, so it is
+# the certified Stakater build, not an image of MTO's own.
+mtoTheme:
+  enabled: true
+
 volumes: []
 
 # -- Additional [volume mounts](https://kubernetes.io/docs/tasks/configure-pod-container/configure-volume-storage/).
