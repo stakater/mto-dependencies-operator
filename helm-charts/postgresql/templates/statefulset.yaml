@@ -1,0 +1,227 @@
+{{- include "postgresql.validate" . -}}
+{{- $auth := include "postgresql.auth" . | fromYaml -}}
+{{- $fullname := include "postgresql.fullname" . -}}
+{{- $p := .Values.primary -}}
+{{- $runMounted := false -}}
+{{- range $p.extraVolumeMounts }}{{ if eq (trimSuffix "/" .mountPath) "/var/run/postgresql" }}{{ $runMounted = true }}{{ end }}{{ end -}}
+{{- $isReady := printf "exec pg_isready -U %s -d dbname=%s -h 127.0.0.1 -p %v" ($auth.username | quote) ($auth.database | quote) .Values.containerPorts.postgresql -}}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $fullname }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "postgresql.labels" . | nindent 4 }}
+  {{- with .Values.commonAnnotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  replicas: 1
+  # serviceName, selector and volumeClaimTemplates are the Bitnami chart's,
+  # byte for byte: Kubernetes refuses to change them on an existing StatefulSet.
+  serviceName: {{ $fullname }}-hl
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate: {}
+  selector:
+    matchLabels:
+      {{- include "postgresql.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "postgresql.labels" . | nindent 8 }}
+        {{- with $p.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      annotations:
+        checksum/prepare: {{ .Files.Get "files/prepare.sh" | sha256sum }}
+        {{- with $p.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "postgresql.serviceAccountName" . }}
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      {{- with .Values.image.pullSecrets }}
+      imagePullSecrets:
+        {{- range . }}
+        - name: {{ if kindIs "string" . }}{{ . }}{{ else }}{{ .name }}{{ end }}
+        {{- end }}
+      {{- end }}
+      securityContext:
+        {{- if not (include "postgresql.openshift" .) }}
+        fsGroup: {{ $p.podSecurityContext.fsGroup | default 1001 }}
+        {{- end }}
+        fsGroupChangePolicy: {{ $p.podSecurityContext.fsGroupChangePolicy | default "OnRootMismatch" }}
+        seccompProfile:
+          type: RuntimeDefault
+      {{- with $p.priorityClassName }}
+      priorityClassName: {{ . }}
+      {{- end }}
+      {{- with $p.terminationGracePeriodSeconds }}
+      terminationGracePeriodSeconds: {{ . }}
+      {{- end }}
+      {{- with $p.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $p.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $p.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $p.topologySpreadConstraints }}
+      topologySpreadConstraints:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      initContainers:
+        # Writes a passwd entry for the pod's user ID, refuses data from another
+        # PostgreSQL major version, and rebuilds indexes if the C library's
+        # collation changed (files/prepare.sh).
+        - name: prepare
+          image: {{ include "postgresql.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["/bin/bash", "/scripts/prepare.sh"]
+          env:
+            - name: PGDATA
+              value: /var/lib/postgresql/data
+            - name: POSTGRES_USER
+              value: {{ $auth.username | quote }}
+          securityContext:
+            {{- include "postgresql.containerSecurityContext" . | nindent 12 }}
+          {{- with $p.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql
+            - name: empty-dir
+              mountPath: /nss
+              subPath: nss-dir
+            - name: empty-dir
+              mountPath: /tmp
+              subPath: prepare-tmp-dir
+            - name: scripts
+              mountPath: /scripts
+            {{- if .Values.shmVolume.enabled }}
+            - name: dshm
+              mountPath: /dev/shm
+            {{- end }}
+        {{- with $p.initContainers }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      containers:
+        - name: postgresql
+          image: {{ include "postgresql.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            {{- include "postgresql.containerSecurityContext" . | nindent 12 }}
+          env:
+            # The image's interface is the Docker official image's.
+            - name: PGDATA
+              value: /var/lib/postgresql/data
+            - name: POSTGRES_USER
+              value: {{ $auth.username | quote }}
+            - name: POSTGRES_PASSWORD_FILE
+              value: /run/secrets/postgresql/{{ $auth.passwordKey }}
+            - name: POSTGRES_DB
+              value: {{ $auth.database | quote }}
+            {{- with $p.extraEnvVars }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          ports:
+            - name: tcp-postgresql
+              containerPort: {{ .Values.containerPorts.postgresql }}
+          {{- if $p.livenessProbe.enabled }}
+          livenessProbe:
+            {{- omit $p.livenessProbe "enabled" | toYaml | nindent 12 }}
+            exec:
+              command: ["/bin/sh", "-c", {{ $isReady | quote }}]
+          {{- end }}
+          {{- if $p.readinessProbe.enabled }}
+          readinessProbe:
+            {{- omit $p.readinessProbe "enabled" | toYaml | nindent 12 }}
+            exec:
+              command: ["/bin/sh", "-c", {{ $isReady | quote }}]
+          {{- end }}
+          {{- with $p.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql
+            - name: empty-dir
+              mountPath: /etc/passwd
+              subPath: nss-dir/passwd
+              readOnly: true
+            - name: empty-dir
+              mountPath: /tmp
+              subPath: tmp-dir
+            {{- if not $runMounted }}
+            - name: empty-dir
+              mountPath: /var/run/postgresql
+              subPath: run-dir
+            {{- end }}
+            - name: password
+              mountPath: /run/secrets/postgresql
+              readOnly: true
+            {{- if .Values.shmVolume.enabled }}
+            - name: dshm
+              mountPath: /dev/shm
+            {{- end }}
+            {{- with $p.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+      volumes:
+        - name: empty-dir
+          emptyDir: {}
+        - name: scripts
+          configMap:
+            name: {{ $fullname }}-scripts
+        - name: password
+          secret:
+            secretName: {{ $auth.secretName }}
+            items:
+              - key: {{ $auth.passwordKey }}
+                path: {{ $auth.passwordKey }}
+        {{- if .Values.shmVolume.enabled }}
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            {{- with .Values.shmVolume.sizeLimit }}
+            sizeLimit: {{ . }}
+            {{- end }}
+        {{- end }}
+        {{- if not $p.persistence.enabled }}
+        - name: data
+          emptyDir: {}
+        {{- end }}
+        {{- with $p.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+  {{- if $p.persistence.enabled }}
+  volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: data
+        {{- with $p.persistence.annotations }}
+        annotations:
+          {{- toYaml . | nindent 10 }}
+        {{- end }}
+      spec:
+        accessModes:
+          {{- toYaml $p.persistence.accessModes | nindent 10 }}
+        resources:
+          requests:
+            storage: {{ $p.persistence.size | quote }}
+        {{- with (coalesce $p.persistence.storageClass .Values.global.defaultStorageClass .Values.global.storageClass) }}
+        storageClassName: {{ if eq . "-" }}""{{ else }}{{ . }}{{ end }}
+        {{- end }}
+  {{- end }}

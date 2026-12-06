@@ -1,0 +1,40 @@
+{{- $fullname := include "postgresql.fullname" . -}}
+{{- $svc := .Values.primary.service -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $fullname }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "postgresql.labels" . | nindent 4 }}
+  {{- with $svc.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ $svc.type }}
+  ports:
+    - name: tcp-postgresql
+      port: {{ $svc.ports.postgresql }}
+      targetPort: tcp-postgresql
+  selector:
+    {{- include "postgresql.selectorLabels" . | nindent 4 }}
+---
+# The StatefulSet's governing service (its serviceName), kept from the Bitnami chart.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $fullname }}-hl
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "postgresql.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  clusterIP: None
+  publishNotReadyAddresses: true
+  ports:
+    - name: tcp-postgresql
+      port: {{ $svc.ports.postgresql }}
+      targetPort: tcp-postgresql
+  selector:
+    {{- include "postgresql.selectorLabels" . | nindent 4 }}
