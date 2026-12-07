@@ -22,3 +22,6 @@ dist/*.tgz
 gitignore
 makefiles
 bundle/
+
+# browser-runner screenshots from the UI tests
+e2e-logs/

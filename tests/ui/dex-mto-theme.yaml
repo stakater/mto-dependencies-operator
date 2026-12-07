@@ -1,0 +1,49 @@
+# MTO's Dex login theme, as a user sees it: every page of a real OIDC login
+# (connector picker -> password -> approval -> code) carries MTO's branding,
+# and the theme's static files are served. With mtoTheme.enabled=false this
+# flow must fail; that is the control.
+name: dex-mto-theme
+
+requires:
+  env: [DEX_URL]
+  reachable: ["${DEX_URL}/dex/.well-known/openid-configuration"]
+
+viewport: { width: 1440, height: 900, deviceScaleFactor: 1, colorScheme: light }
+
+steps:
+  - { step: open, url: "${DEX_URL}/dex/auth?client_id=e2e&response_type=code&scope=openid%20email&state=e2e&redirect_uri=${DEX_URL}/dex/.well-known/openid-configuration" }
+  # login.html: the picker, with the branding panel and MTO header
+  - { step: wait-for, selector: '.brand-heading:has-text("Centralized Insights")' }
+  - { step: wait-for, selector: '.mto-header-title:has-text("MTO Console")' }
+  - { step: wait-for, selector: 'a.connector-btn:has-text("Sign in with Example")' }
+  - { step: wait-for-response, url: "/dex/static/main.css" }
+  - { step: wait-for-response, url: "/dex/static/img/console-skeleton.svg" }
+  - { step: wait-for-response, url: "/dex/static/img/mto-key-icon.svg" }
+  - { step: wait-for-response, url: "/dex/static/img/stakater-logo.svg" }
+  - { step: screenshot, path: 1-login.png, fullPage: false }
+
+  # password.html: local user
+  - { step: click, selector: 'a:has-text("Local User")' }
+  - { step: wait-for, selector: "#login" }
+  - { step: wait-for, selector: '.brand-heading:has-text("Centralized Insights")' }
+  - { step: screenshot, path: 2-password.png, fullPage: false }
+  - { step: fill, selector: "#login", value: "admin@example.com" }
+  - { step: fill, selector: "#password", value: "password" }
+  - { step: click, selector: 'button[type="submit"]:has-text("Sign In")' }
+
+  # approval.html
+  - { step: wait-for, selector: 'h2.login-title:has-text("Grant Access")', timeout: 20s }
+  - { step: wait-for, selector: '.brand-heading:has-text("Centralized Insights")' }
+  - { step: screenshot, path: 3-approval.png, fullPage: false }
+  - { step: click, selector: 'button[value="approve"]' }
+
+  # the code comes back to the client's redirect URI
+  - { step: wait-for-url, url: "code=", timeout: 20s }
+
+  # An image template the theme does not replace still renders (device.html).
+  - { step: open, url: "${DEX_URL}/dex/device" }
+  - { step: wait-for, selector: 'input[name="user_code"]' }
+  - { step: screenshot, path: 4-device.png, fullPage: false }
+
+after:
+  - { step: screenshot, path: failure.png, when: on-failure }

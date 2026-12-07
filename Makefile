@@ -185,6 +185,10 @@ test-integration-parallel: ## Run integration tests in parallel
 test-dex: ## Run only Dex integration test
 	./tests/run_tests.sh dex
 
+.PHONY: test-dex-ui
+test-dex-ui: ## Run only the Dex login theme UI test (browser-runner; needs kind and docker)
+	./tests/run_tests.sh dex-ui
+
 .PHONY: test-prometheus
 test-prometheus: ## Run only Prometheus integration test
 	./tests/run_tests.sh prometheus
