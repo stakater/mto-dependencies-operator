@@ -33,6 +33,10 @@ spec:
       {{ if .Values.configSecret.create }}
         checksum/config: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
       {{- end }}
+      {{- if .Values.mtoTheme.enabled }}
+        {{- /* subPath mounts do not follow a ConfigMap change: restart instead. */}}
+        checksum/mto-theme: {{ include (print $.Template.BasePath "/mto-theme-configmap.yaml") . | sha256sum }}
+      {{- end }}
       labels:
         {{- include "dex.selectorLabels" . | nindent 8 }}
         {{- with .Values.podLabels }}
@@ -80,6 +84,11 @@ spec:
             - 0.0.0.0:5558
             - /etc/dex/config.yaml
           env:
+            {{- if .Values.mtoTheme.enabled }}
+            # Read the web files from disk, where the MTO theme is mounted.
+            - name: DEX_FRONTEND_DIR
+              value: "/srv/dex/web"
+            {{- end }}
             {{- range $key, $value := .Values.env }}
             - name: {{ $key }}
               value: {{ $value | quote }}
@@ -122,6 +131,15 @@ spec:
             - name: config
               mountPath: /etc/dex
               readOnly: true
+            {{- if .Values.mtoTheme.enabled }}
+            {{- range $path, $_ := .Files.Glob "files/mto-theme/**" }}
+            {{- $rel := trimPrefix "files/mto-theme/" $path }}
+            - name: mto-theme
+              mountPath: /srv/dex/web/{{ $rel }}
+              subPath: {{ replace "/" "__" $rel }}
+              readOnly: true
+            {{- end }}
+            {{- end }}
           {{- with .Values.volumeMounts }}
             {{- toYaml . | nindent 12 }}
           {{- end }}
@@ -129,6 +147,11 @@ spec:
         - name: config
           secret:
             secretName: {{ include "dex.configSecretName" . }}
+        {{- if .Values.mtoTheme.enabled }}
+        - name: mto-theme
+          configMap:
+            name: {{ include "dex.fullname" . }}-mto-theme
+        {{- end }}
       {{- with .Values.volumes }}
         {{- toYaml . | nindent 8 }}
       {{- end }}

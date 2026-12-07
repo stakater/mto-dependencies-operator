@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>MTO Console</title>
+    <link rel="stylesheet" href="{{ url .ReqPath "/static/main.css" }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url .ReqPath "/static/img/mto-key-icon.svg" }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+{{ template "branding_panel.html" . }}
+
+        <!-- Right Panel - Error -->
+        <div class="right-panel">
+            <div class="login-card">
+                <div class="mto-header">
+                    <div class="mto-header-icon">
+                        <img src="{{ url .ReqPath "/static/img/mto-key-icon.svg" }}" alt="MTO">
+                    </div>
+                    <span class="mto-header-title">MTO Console</span>
+                </div>
+
+                <h2 class="login-title" style="color: #dc2626; margin-bottom: 1rem;">Authentication Error</h2>
+
+                <div class="error-details">
+                    <p style="margin: 0; font-weight: 500; color: #991b1b;">{{ .ErrType }}</p>
+                    <p style="margin: 0.5rem 0 0 0; color: #6b7280; font-size: 0.875rem;">{{ .ErrMsg }}</p>
+                </div>
+
+                <p style="color: #6b7280; font-size: 0.875rem; margin-top: 1.5rem;">
+                    Please check your configuration or contact your administrator if this error persists.
+                </p>
+            </div>
+{{ template "footer.html" . }}
+        </div>
+    </div>
+</body>
+</html>

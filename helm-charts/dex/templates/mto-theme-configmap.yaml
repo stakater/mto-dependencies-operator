@@ -1,0 +1,18 @@
+{{- if .Values.mtoTheme.enabled }}
+{{- /*
+MTO's login theme (files/mto-theme), mounted file by file over the image's own
+web files at /srv/dex/web, so the Dex image runs unchanged and Dex's other
+templates stay. A ConfigMap key cannot hold "/", so a path's "/" becomes "__".
+*/}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "dex.fullname" . }}-mto-theme
+  namespace: {{ include "dex.namespace" . }}
+  labels:
+    {{- include "dex.labels" . | nindent 4 }}
+data:
+{{- range $path, $_ := .Files.Glob "files/mto-theme/**" }}
+  {{ trimPrefix "files/mto-theme/" $path | replace "/" "__" }}: {{ $.Files.Get $path | quote }}
+{{- end }}
+{{- end }}

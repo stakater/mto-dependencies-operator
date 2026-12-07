@@ -1,0 +1,45 @@
+# The Dex the UI test signs in to, through the operator as MTO deploys it.
+# __NODE__ (the kind node, reachable from the browser on the kind network) and
+# __THEME__ (mtoTheme.enabled) are filled in by test_dex_mto_theme_ui.sh.
+apiVersion: dependencies.tenantoperator.stakater.com/v1alpha1
+kind: Dex
+metadata:
+  name: dex-ui
+spec:
+  replicaCount: 1
+  # A Dex image WITHOUT MTO's branding: the Stakater hardened Dex. The test is
+  # about the chart's theme; on MTO's own image (main's default since #41) the
+  # branding is baked in, and the theme-off control passed (CI run 4, 2026-12-07).
+  image:
+    repository: ghcr.io/stakater/ubi/dex
+    digest: sha256:fd1a31eb6f6a3a61c896ba2a07bb57001a059dddb3e070323f2e1f9980e0e675
+  mtoTheme:
+    enabled: __THEME__
+  service:
+    type: NodePort
+    ports:
+      http:
+        port: 5556
+        nodePort: 30556
+  config:
+    issuer: http://__NODE__:30556/dex
+    storage:
+      type: memory
+    enablePasswordDB: true
+    staticPasswords:
+    - email: "admin@example.com"
+      username: "admin"
+      userID: "08a8684b-db88-4b73-90a9-3cd1661f5466"
+      hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"  # password: password (Dex's example)
+    # A second connector, so Dex renders login.html (the picker), not only password.html.
+    connectors:
+    - type: mockCallback
+      id: mock
+      name: Example
+    staticClients:
+    - id: e2e
+      secret: e2e-secret
+      name: E2E
+      # A Dex URL that answers 200, so the flow sees the code come back.
+      redirectURIs:
+      - "http://__NODE__:30556/dex/.well-known/openid-configuration"

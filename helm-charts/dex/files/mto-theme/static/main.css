@@ -1,0 +1,731 @@
+/* ============================================
+   MTO Dex Theme - Main Stylesheet
+   Font: Montserrat (Google Fonts)
+   ============================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #F9FAFB;
+    color: #1f2937;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Layout ---- */
+.login-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* ---- Left Panel (Branding) ---- */
+.left-panel {
+    flex: 1;
+    background: #FAEFEA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    margin: 20px;
+    margin-right: 0;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-content {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.brand-heading {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #1f2937;
+    line-height: 1.3;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.brand-heading-accent {
+    color: #FC8F54;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.skeleton-wrapper {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    line-height: 0;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.skeleton-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---- Left Footer ---- */
+.left-footer {
+    margin-top: 2.5rem;
+    text-align: center;
+}
+
+.left-footer-label {
+    font-size: 0.85rem;
+    color: #1f2937;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.left-footer-logo img {
+    height: 30px;
+}
+
+.left-footer-solutions-label {
+    margin-top: 1.75rem;
+    font-size: 0.85rem;
+    color: #1f2937;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.left-footer-links {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.left-footer-links a {
+    color: #FC8F54;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.left-footer-links a:hover {
+    text-decoration: underline;
+}
+
+.left-footer-links .dot {
+    color: #FC8F54;
+    font-size: 1.5rem;
+}
+
+.left-footer-secondary {
+    margin-top: 1.75rem;
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+}
+
+.left-footer-secondary a {
+    color: #1f2937;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.left-footer-secondary a:hover {
+    color: #000;
+}
+
+.left-footer-secondary .dot {
+    color: #1f2937;
+    font-size: 1.5rem;
+}
+
+/* ---- Right Panel ---- */
+.right-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 4rem;
+    background: #F9FAFB;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Logo + Title */
+.mto-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.mto-header-icon img {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 1.5rem;
+}
+
+.mto-header-title {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+}
+
+/* ---- Tab Switcher ---- */
+.tab-switcher {
+    display: flex;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 2.5rem;
+}
+
+.tab-switcher a {
+    background: none;
+    border: none;
+    padding: 0.75rem 0;
+    margin-right: 2rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #BCB9B9;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.tab-switcher a:hover {
+    color: #6b7280;
+}
+
+.tab-switcher a.active {
+    color: #1f2937;
+    border-bottom-color: #FC8F54;
+}
+
+/* ---- Login Title ---- */
+.login-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
+
+/* ---- Connector Buttons ---- */
+.connector-btn {
+    display: block;
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    background: #FC8F54;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+    min-height: 40px;
+}
+
+.connector-btn:hover {
+    background: #eb7d3f;
+}
+
+.connector-btn:active {
+    transform: scale(0.995);
+}
+
+/* ---- SSO description ---- */
+.sso-description {
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+/* ---- Connector List (login.html) ---- */
+.connector-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* ---- Form Styles ---- */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid #BCB9B9;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-size: max(0.9rem, 16px);
+    color: #1f2937;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fff;
+    min-height: 40px;
+}
+
+.form-input:focus {
+    border-color: #FC8F54;
+    box-shadow: 0 0 0 3px rgba(252, 143, 84, 0.12);
+}
+
+.form-input::placeholder {
+    color: #BCB9B9;
+}
+
+.form-input.has-postpend {
+    padding-right: 2.5rem;
+}
+
+/* Input icons */
+.input-icon {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    color: #BCB9B9;
+    pointer-events: none;
+}
+
+.input-icon.postpend {
+    right: 0.75rem;
+}
+
+.input-icon.toggle-password {
+    pointer-events: all;
+    cursor: pointer;
+    color: #9ca3af;
+    padding: 0.5rem;
+    margin-right: -0.5rem;
+}
+
+.input-icon.toggle-password:hover {
+    color: #6b7280;
+}
+
+/* ---- Buttons ---- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.5rem;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    border: 1.5px solid transparent;
+    text-decoration: none;
+    min-height: 40px;
+}
+
+.btn:active {
+    transform: scale(0.995);
+}
+
+.btn-primary {
+    background: #FC8F54;
+    color: #fff;
+    border-color: #FC8F54;
+}
+
+.btn-primary:hover {
+    background: #eb7d3f;
+    border-color: #eb7d3f;
+}
+
+.btn-secondary {
+    background: #fff;
+    color: #374151;
+    border-color: #BCB9B9;
+}
+
+.btn-secondary:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.form-actions {
+    margin-top: 2.25rem;
+}
+
+.form-actions .btn-primary {
+    width: 100%;
+}
+
+/* ---- Alert ---- */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.alert-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.alert-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* ---- Approval Page ---- */
+.approval-info {
+    margin-bottom: 1.5rem;
+}
+
+.client-name {
+    font-weight: 600;
+    color: #FC8F54;
+}
+
+.scope-list {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.scope-list li {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+}
+
+.approval-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.approval-actions .btn {
+    flex: 1;
+}
+
+/* ---- Error Page ---- */
+.error-details {
+    background: #fef2f2;
+    border-left: 3px solid #dc2626;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+/* ---- Mobile footer (hidden on desktop) ---- */
+.mobile-footer {
+    display: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ---- Tablet landscape & small desktops ---- */
+@media (max-width: 1100px) {
+    .left-panel {
+        padding: 2.5rem 2rem;
+    }
+
+    .right-panel {
+        padding: 2.5rem 2.5rem;
+    }
+
+    .brand-heading {
+        font-size: 1.6rem;
+    }
+}
+
+/* ---- Tablet portrait ---- */
+@media (max-width: 900px) {
+    .login-container {
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .left-panel {
+        display: none;
+    }
+
+    .right-panel {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 2.5rem 2rem;
+    }
+
+    .login-card {
+        flex-shrink: 0;
+    }
+
+    .mobile-footer {
+        display: block;
+        text-align: center;
+        flex-shrink: 0;
+        padding-top: 5rem;
+    }
+}
+
+/* ---- Large phones / small tablets ---- */
+@media (max-width: 640px) {
+    .left-panel {
+        margin: 10px;
+        margin-bottom: 0;
+        padding: 2rem 1.5rem;
+        border-radius: 14px;
+    }
+
+    .right-panel {
+        padding: 2rem 1.5rem;
+    }
+
+    .brand-heading {
+        font-size: 1.35rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .mto-header-icon img {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 1rem;
+    }
+
+    .mto-header-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .mto-header {
+        margin-bottom: 1rem;
+    }
+
+    .tab-switcher {
+        margin-bottom: 1.75rem;
+    }
+
+    .tab-switcher a {
+        font-size: 0.85rem;
+        margin-right: 1.25rem;
+        padding: 0.6rem 0;
+    }
+
+    .login-title {
+        font-size: 1.25rem;
+    }
+
+    .left-footer-links,
+    .left-footer-secondary {
+        gap: 0.4rem;
+        font-size: 0.8rem;
+    }
+
+    .left-footer-links .dot,
+    .left-footer-secondary .dot {
+        font-size: 1.2rem;
+    }
+
+    .left-footer-logo img {
+        height: 24px;
+    }
+
+    .left-footer-solutions-label,
+    .left-footer-label {
+        font-size: 0.8rem;
+    }
+
+    .left-footer {
+        margin-top: 1.75rem;
+    }
+
+    .left-footer-solutions-label {
+        margin-top: 1.25rem;
+    }
+
+    .left-footer-secondary {
+        margin-top: 1.25rem;
+    }
+
+    .approval-actions {
+        flex-direction: column;
+    }
+}
+
+/* ---- Small phones ---- */
+@media (max-width: 400px) {
+    .left-panel {
+        margin: 8px;
+        margin-bottom: 0;
+        padding: 1.5rem 1.25rem;
+        border-radius: 12px;
+    }
+
+    .right-panel {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .brand-heading {
+        font-size: 1.15rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .mto-header-title {
+        font-size: 1.3rem;
+    }
+
+    .tab-switcher a {
+        font-size: 0.8rem;
+        margin-right: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-actions {
+        margin-top: 1.75rem;
+    }
+
+    .btn-sso,
+    .connector-btn {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9rem;
+    }
+
+    .left-footer-links {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .left-footer-links .dot {
+        display: none;
+    }
+
+    .left-footer-secondary {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .left-footer-secondary .dot {
+        display: none;
+    }
+}
+
+/* ---- Landscape phones — side-by-side but compact ---- */
+@media (max-height: 500px) and (orientation: landscape) {
+    .login-container {
+        flex-direction: row;
+        min-height: 100vh;
+    }
+
+    .left-panel {
+        margin: 10px;
+        margin-right: 0;
+        padding: 1.5rem;
+        border-radius: 14px;
+        overflow-y: auto;
+    }
+
+    .right-panel {
+        padding: 1.5rem;
+        overflow-y: auto;
+    }
+
+    .brand-heading {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .skeleton-wrapper {
+        max-width: 300px;
+    }
+
+    .left-footer {
+        margin-top: 1rem;
+    }
+
+    .left-footer-solutions-label {
+        margin-top: 0.75rem;
+    }
+
+    .left-footer-secondary {
+        margin-top: 0.75rem;
+    }
+
+    .mto-header {
+        margin-bottom: 0.75rem;
+    }
+
+    .mto-header-icon img {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 0.75rem;
+    }
+
+    .mto-header-title {
+        font-size: 1.3rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .tab-switcher {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-actions {
+        margin-top: 1.5rem;
+    }
+}

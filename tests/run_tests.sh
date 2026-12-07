@@ -21,6 +21,7 @@ declare -a SKIPPED_TESTS=()
 # Map user-friendly test names to actual test files
 declare -A TEST_NAME_MAP=(
     ["dex"]="test_dex.sh"
+    ["dex-ui"]="test_dex_mto_theme_ui.sh"
     ["prometheus"]="test_prometheus.sh" 
     ["kube-state-metrics"]="test_kube_state_metrics.sh"  # Allow both dash and underscore
     ["postgresql"]="test_postgres.sh"  # Allow alternative naming

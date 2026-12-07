@@ -133,6 +133,7 @@ lint: lint-crds ## Lint all helm charts by templating them
 		helm lint $$chart || exit 1; \
 	done
 	@echo "✓ All helm charts linted successfully!"
+	@bash tests/unit/test_dex_mto_theme.sh
 
 # CRDs live in crds/, where Helm creates them on install and never touches them
 # again; the apply-crds initContainer on the operator deployment keeps them current.
@@ -183,6 +184,10 @@ test-integration-parallel: ## Run integration tests in parallel
 .PHONY: test-dex
 test-dex: ## Run only Dex integration test
 	./tests/run_tests.sh dex
+
+.PHONY: test-dex-ui
+test-dex-ui: ## Run only the Dex login theme UI test (browser-runner; needs kind and docker)
+	./tests/run_tests.sh dex-ui
 
 .PHONY: test-prometheus
 test-prometheus: ## Run only Prometheus integration test

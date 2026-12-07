@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>MTO Console</title>
+    <link rel="stylesheet" href="{{ url .ReqPath "/static/main.css" }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url .ReqPath "/static/img/mto-key-icon.svg" }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+{{ template "branding_panel.html" . }}
+
+        <!-- Right Login Panel -->
+        <div class="right-panel">
+            <div class="login-card">
+                <!-- MTO Console Header -->
+                <div class="mto-header">
+                    <div class="mto-header-icon">
+                        <img src="{{ url .ReqPath "/static/img/mto-key-icon.svg" }}" alt="MTO">
+                    </div>
+                    <span class="mto-header-title">MTO Console</span>
+                </div>
+
+                <!-- Tab Switcher -->
+                <div class="tab-switcher">
+                    {{ $hasSSO := false }}
+                    {{ range .Connectors }}{{ if ne .Type "local" }}{{ $hasSSO = true }}{{ end }}{{ end }}
+                    {{ if $hasSSO }}
+                    <a href="#" class="active">Login with SSO</a>
+                    {{ end }}
+                    {{ range $i, $c := .Connectors }}
+                    {{ if eq $c.Type "local" }}
+                    <a href="{{ $c.URL }}">Local User</a>
+                    {{ end }}
+                    {{ end }}
+                </div>
+
+                <div class="connector-list">
+                    {{ range .Connectors }}
+                    {{ if ne .Type "local" }}
+                    <a href="{{ .URL }}" class="connector-btn">Sign in with {{ .Name }}</a>
+                    {{ end }}
+                    {{ end }}
+                </div>
+
+                <p class="sso-description">Sign in using your organization's secure authentication system.</p>
+            </div>
+{{ template "footer.html" . }}
+        </div>
+    </div>
+</body>
+</html>
