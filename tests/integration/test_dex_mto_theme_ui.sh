@@ -28,7 +28,17 @@ deploy_dex() { # $1: kind node, $2: mtoTheme.enabled
     local node=$1 theme=$2
     sed -e "s/__NODE__/$node/g" -e "s/__THEME__/$theme/" "$FIXTURE" | kubectl apply -n "$NAMESPACE" -f - >/dev/null
     wait_for_resource "deployment" "$CR_NAME" || return 1
-    # A theme switch is a new ReplicaSet (checksum/mto-theme): wait for it to finish.
+    # The operator reconciles the CR after apply returns: until the Deployment's
+    # template shows the requested theme, rollout status reports the old pods
+    # (CI 2026-12-07: the theme-off control passed against the themed pods).
+    local want=0 _
+    [ "$theme" = true ] && want=1
+    for _ in $(seq 60); do
+        [ "$(kubectl get "deployment/$CR_NAME" -n "$NAMESPACE" -o jsonpath='{.spec.template.spec.containers[0].env[*].name}' | grep -c DEX_FRONTEND_DIR)" = "$want" ] && break
+        sleep 2
+    done
+    [ "$(kubectl get "deployment/$CR_NAME" -n "$NAMESPACE" -o jsonpath='{.spec.template.spec.containers[0].env[*].name}' | grep -c DEX_FRONTEND_DIR)" = "$want" ] ||
+        { log_error "the operator never applied mtoTheme.enabled=$theme to deployment/$CR_NAME"; return 1; }
     kubectl rollout status "deployment/$CR_NAME" -n "$NAMESPACE" --timeout="${TIMEOUT}s" || return 1
     # Ready (telemetry port) can come before the http listener: wait for discovery.
 
