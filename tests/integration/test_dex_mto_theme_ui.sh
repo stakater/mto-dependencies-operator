@@ -42,6 +42,8 @@ deploy_dex() { # $1: kind node, $2: mtoTheme.enabled
 
 run_flow() { # $1: artifacts subdir, $2: kind node. Prints the runner's output; returns its exit code.
     mkdir -p "$ARTIFACTS/$1"
+    # The browser runs as a non-root user of its image: let it write the screenshots.
+    chmod 0777 "$ARTIFACTS/$1"
     docker run --rm --network kind -e "DEX_URL=http://$2:30556" \
         -v "$FLOW:/etc/e2e/test.yaml:ro" -v "$ARTIFACTS/$1:/tmp/e2e/artifacts" \
         "$RUNNER_IMAGE" /etc/e2e/test.yaml
