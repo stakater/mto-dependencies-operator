@@ -86,7 +86,7 @@ Each guide is a separate page titled "Deploying <Component>". Include:
             port: 5556
 
 #### 2. Postgres
-- Purpose: one PostgreSQL server on Red Hat's hardened image (this repository's chart)
+- Purpose: one PostgreSQL server on Stakater's hardened image (this repository's chart)
 - Helm chart: postgresql (app v18.7)
 - Key areas: `auth` (credentials, existingSecret), `primary.persistence`,
   `primary.resources`, `primary.extraVolumes`

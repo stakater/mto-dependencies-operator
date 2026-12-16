@@ -45,15 +45,15 @@ helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version }}
 {{- end -}}
 
 {{/*
-The image, by digest. The pin belongs to Red Hat's hi/postgresql:18 only: with
+The image, by digest. The pin belongs to Stakater's postgresql-18:18.7-1 only: with
 another repository or tag (a different image), that image's own tag or
 image.digest is used, never this digest. A mirror (image.registry) keeps it.
 */}}
-{{- define "postgresql.pinnedDigest" -}}sha256:03367bd6288c5fb4514cd87be7803f934876f7e0e8649987fe8d24d1e6ed704b{{- end -}}
+{{- define "postgresql.pinnedDigest" -}}sha256:eb1cc84e770913be103a72e61f2ef383f26b4a6e8974c33151c44fcb7a9898e0{{- end -}}
 {{- define "postgresql.image" -}}
 {{- $repo := printf "%s/%s" .Values.image.registry .Values.image.repository | trimPrefix "/" -}}
 {{- $digest := .Values.image.digest -}}
-{{- if and (not $digest) (eq .Values.image.repository "hi/postgresql") (eq (toString .Values.image.tag) "18") -}}
+{{- if and (not $digest) (eq .Values.image.repository "stakater/ubi/postgresql-18") (eq (toString .Values.image.tag) "18.7-1") -}}
 {{- $digest = include "postgresql.pinnedDigest" . -}}
 {{- end -}}
 {{- if $digest -}}
@@ -125,7 +125,7 @@ a value that silently does nothing is worse than an error.
 {{- if or $init.scripts $init.scriptsConfigMap $init.scriptsSecret }}{{ $refused = append $refused "primary.initdb.scripts (mount them at /docker-entrypoint-initdb.d with primary.extraVolumes and primary.extraVolumeMounts)" }}{{ end -}}
 {{- if ($p.persistence | default dict).existingClaim }}{{ $refused = append $refused "primary.persistence.existingClaim" }}{{ end -}}
 {{- if $refused -}}
-{{- fail (printf "this PostgreSQL chart runs one server on Red Hat's hardened image and does not support: %s" (join ", " $refused)) -}}
+{{- fail (printf "this PostgreSQL chart runs one server on Stakater's hardened image and does not support: %s" (join ", " $refused)) -}}
 {{- end -}}
 {{- $auth := include "postgresql.auth" . | fromYaml -}}
 {{- if and (not $auth.existingSecret) (not $auth.password) -}}

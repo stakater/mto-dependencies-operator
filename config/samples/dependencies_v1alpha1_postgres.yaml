@@ -3,8 +3,8 @@ kind: Postgres
 metadata:
   name: postgres-sample
 spec:
-  # One PostgreSQL server on Red Hat's hardened image
-  # (registry.access.redhat.com/hi/postgresql, pinned by digest in the chart).
+  # One PostgreSQL server on Stakater's hardened image
+  # (ghcr.io/stakater/ubi/postgresql-18, amd64, pinned by digest in the chart).
   # All values: helm-charts/postgresql/values.yaml.
   auth:
     username: app

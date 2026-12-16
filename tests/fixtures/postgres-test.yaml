@@ -3,7 +3,7 @@ kind: Postgres
 metadata:
   name: postgres-test
 spec:
-  # The chart's own image (Red Hat's hi/postgresql, by digest) and security
+  # The chart's own image (Stakater's postgresql-18, by digest) and security
   # context (restricted pod security, read-only root filesystem).
   auth:
     postgresPassword: "test-password"

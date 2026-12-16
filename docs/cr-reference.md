@@ -26,7 +26,7 @@ All Custom Resources belong to the API group `dependencies.tenantoperator.stakat
 
 ## Postgres
 
-**Kind:** `Postgres` | One PostgreSQL server on Red Hat's hardened image (`registry.access.redhat.com/hi/postgresql`, PostgreSQL 18.7, pinned by digest).
+**Kind:** `Postgres` | One PostgreSQL server on Stakater's hardened image (`ghcr.io/stakater/ubi/postgresql-18`, PostgreSQL 18.7, linux/amd64, pinned by digest).
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
@@ -39,7 +39,7 @@ All Custom Resources belong to the API group `dependencies.tenantoperator.stakat
 | `primary.persistence.size` | string | `8Gi` | Volume size |
 | `primary.resources` | object | `{}` | CPU and memory requests and limits |
 | `primary.extraVolumes`, `primary.extraVolumeMounts` | list | `[]` | For example init scripts at `/docker-entrypoint-initdb.d` |
-| `image.registry` | string | `registry.access.redhat.com` | Change it to pull from a mirror; the digest is kept |
+| `image.registry` | string | `ghcr.io` | Change it to pull from a mirror; the digest is kept |
 
 `global.postgresql.auth` takes precedence over `auth`, as in the Bitnami chart this replaces. Bitnami features this chart does not have (`architecture: replication`, `metrics`, `backup`, `tls`, `ldap`, configuration files) are refused with an error. All values: [helm-charts/postgresql/values.yaml](../helm-charts/postgresql/values.yaml).
 

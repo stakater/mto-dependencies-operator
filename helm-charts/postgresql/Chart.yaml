@@ -1,7 +1,7 @@
 apiVersion: v2
 name: postgresql
 description: >-
-  One PostgreSQL server on Red Hat's hardened image (registry.access.redhat.com/hi/postgresql).
+  One PostgreSQL server on Stakater's hardened image (ghcr.io/stakater/ubi/postgresql-18).
   Replaces the Bitnami chart (16.x); an existing install is upgraded in place, on the same volume.
 type: application
 # 17.0.0: a new chart, not Bitnami's. Its major version follows on from Bitnami's 16.x so an upgrade reads as one.

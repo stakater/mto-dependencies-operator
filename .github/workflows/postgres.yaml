@@ -1,0 +1,49 @@
+# MTO's PostgreSQL, through this operator on a kind cluster: the in-place
+# upgrade from the Bitnami chart, a fresh install, an interrupted first start,
+# and the rollback. Only when something it depends on changes.
+name: PostgreSQL
+
+on:
+  pull_request:
+    paths:
+      - helm-charts/postgresql/**
+      - tests/upgrade/**
+      - tests/fixtures/postgres-*
+      - tests/integration/test_postgres.sh
+      - tests/helpers/common.sh
+      - docs/postgres-migration.md
+      - docs/postgres-preflight.sql
+      - config/crd/**
+      - watches.yaml
+      - Dockerfile
+      - Makefile
+      - .github/workflows/postgres.yaml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: postgres-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  upgrade-and-install:
+    name: Upgrade and install
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: stakater/actions/harden-runner@058bc7fa76916224512d2626e8a9cecb929e1348 # v0.5.0
+        with:
+          egress-policy: audit
+      - uses: stakater/actions/checkout@058bc7fa76916224512d2626e8a9cecb929e1348 # v0.5.0
+        with:
+          fetch-depth: 0 # the test also runs the operator from before this chart
+          persist-credentials: false
+      - uses: stakater/actions/setup-kind@058bc7fa76916224512d2626e8a9cecb929e1348 # v0.5.0
+      - uses: stakater/actions/setup-kubectl@058bc7fa76916224512d2626e8a9cecb929e1348 # v0.5.0
+      - uses: stakater/actions/setup-helm@058bc7fa76916224512d2626e8a9cecb929e1348 # v0.5.0
+      - run: make test-postgres-upgrade

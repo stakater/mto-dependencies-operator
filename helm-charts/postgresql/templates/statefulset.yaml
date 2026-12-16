@@ -79,9 +79,10 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       initContainers:
-        # Writes a passwd entry for the pod's user ID, refuses data from another
-        # PostgreSQL major version, and rebuilds indexes if the C library's
-        # collation changed (files/prepare.sh).
+        # Creates the database server on a new volume (the image's entrypoint is
+        # PostgreSQL itself), writes a passwd entry for the pod's user ID,
+        # refuses data from another PostgreSQL major version, and rebuilds
+        # indexes if the collation changed (files/prepare.sh).
         - name: prepare
           image: {{ include "postgresql.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
@@ -91,6 +92,13 @@ spec:
               value: /var/lib/postgresql/data
             - name: POSTGRES_USER
               value: {{ $auth.username | quote }}
+            - name: POSTGRES_PASSWORD_FILE
+              value: /run/secrets/postgresql/{{ $auth.passwordKey }}
+            - name: POSTGRES_DB
+              value: {{ $auth.database | quote }}
+            {{- with $p.extraEnvVars }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           securityContext:
             {{- include "postgresql.containerSecurityContext" . | nindent 12 }}
           {{- with $p.resources }}
@@ -108,9 +116,15 @@ spec:
               subPath: prepare-tmp-dir
             - name: scripts
               mountPath: /scripts
+            - name: password
+              mountPath: /run/secrets/postgresql
+              readOnly: true
             {{- if .Values.shmVolume.enabled }}
             - name: dshm
               mountPath: /dev/shm
+            {{- end }}
+            {{- with $p.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
             {{- end }}
         {{- with $p.initContainers }}
         {{- toYaml . | nindent 8 }}
@@ -121,16 +135,19 @@ spec:
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           securityContext:
             {{- include "postgresql.containerSecurityContext" . | nindent 12 }}
+          # The image's entrypoint is the server itself. Its socket is where this
+          # image's psql looks (/tmp) and where the previous image had it.
+          args: ["-c", "unix_socket_directories=/tmp,/var/run/postgresql"]
+          # Kubernetes stops a container with SIGTERM, on which PostgreSQL waits
+          # for every client to leave, until it is killed. SIGINT is its fast,
+          # clean shutdown (Docker's official image asks for it in STOPSIGNAL).
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/bash", "-c", "kill -INT 1"]
           env:
-            # The image's interface is the Docker official image's.
             - name: PGDATA
               value: /var/lib/postgresql/data
-            - name: POSTGRES_USER
-              value: {{ $auth.username | quote }}
-            - name: POSTGRES_PASSWORD_FILE
-              value: /run/secrets/postgresql/{{ $auth.passwordKey }}
-            - name: POSTGRES_DB
-              value: {{ $auth.database | quote }}
             {{- with $p.extraEnvVars }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
@@ -168,9 +185,6 @@ spec:
               mountPath: /var/run/postgresql
               subPath: run-dir
             {{- end }}
-            - name: password
-              mountPath: /run/secrets/postgresql
-              readOnly: true
             {{- if .Values.shmVolume.enabled }}
             - name: dshm
               mountPath: /dev/shm

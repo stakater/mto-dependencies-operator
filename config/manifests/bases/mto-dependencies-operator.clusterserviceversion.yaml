@@ -50,8 +50,7 @@ spec:
     name: Stakater
   # Images the operator deploys, so that OLM mirrors them for disconnected
   # clusters (oc-mirror reads relatedImages). By digest. Stakater Hardened
-  # Images (https://stakater.github.io/hardened-images/) and Red Hat Hardened
-  # Images (registry.access.redhat.com/hi/).
+  # Images: https://stakater.github.io/hardened-images/
   relatedImages:
   - image: placeholder
     name: mto-dependencies-operator
@@ -63,6 +62,6 @@ spec:
     name: prometheus
   - image: ghcr.io/stakater/ubi/opencost@sha256:c08c378469e7c1a10712ef17e7a7b5aea00e2200415631f04ad22426cbba5e45
     name: opencost
-  - image: registry.access.redhat.com/hi/postgresql@sha256:03367bd6288c5fb4514cd87be7803f934876f7e0e8649987fe8d24d1e6ed704b
+  - image: ghcr.io/stakater/ubi/postgresql-18@sha256:eb1cc84e770913be103a72e61f2ef383f26b4a6e8974c33151c44fcb7a9898e0
     name: postgresql
   version: 0.0.0

@@ -1,20 +1,21 @@
-# One PostgreSQL server on Red Hat's hardened PostgreSQL image.
+# One PostgreSQL server on Stakater's hardened PostgreSQL image.
 #
 # The value names are the Bitnami chart's (16.x), which this chart replaces,
 # so a Postgres resource written for it keeps working. Bitnami features this
 # chart does not have (replication, metrics, backup, TLS, LDAP, configuration
 # files) are refused with an error, never ignored.
 
-# Red Hat Hardened Images: patched and rebuilt by Red Hat, signed, with an SBOM,
-# and pulled without a Red Hat login. Pulled by digest: hi/postgresql:18 is
-# pinned in templates/_helpers.tpl (postgresql.pinnedDigest; PostgreSQL 18.7
-# on 2026-12-03, amd64 and arm64). A mirror changes only the registry and
-# keeps the pin. Another repository or tag is another image: it is pulled by
-# that tag, or by image.digest when set.
+# Stakater Hardened Images: rebuilt from source on Red Hat UBI 9, scanned,
+# tested and signed, public, linux/amd64 only. Pulled by digest:
+# postgresql-18:18.7-1 is pinned in templates/_helpers.tpl
+# (postgresql.pinnedDigest). A mirror changes only the registry and keeps the
+# pin. Another repository or tag is another image: it is pulled by that tag, or
+# by image.digest when set, and must have this one's layout (PostgreSQL as the
+# entrypoint, its programs on the PATH, bash, nss_wrapper).
 image:
-  registry: registry.access.redhat.com
-  repository: hi/postgresql
-  tag: "18"
+  registry: ghcr.io
+  repository: stakater/ubi/postgresql-18
+  tag: "18.7-1"
   digest: ""
   pullPolicy: IfNotPresent
   pullSecrets: []
@@ -25,7 +26,7 @@ commonLabels: {}
 commonAnnotations: {}
 
 # The server's one role and database. The role is PostgreSQL's bootstrap
-# superuser (the image's POSTGRES_USER); with no username it is "postgres"
+# superuser; with no username it is "postgres"
 # and takes the admin password. global.postgresql.auth wins over auth.
 auth:
   username: ""

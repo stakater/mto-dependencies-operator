@@ -26,7 +26,7 @@ Each Custom Resource's `.spec` maps directly to the underlying Helm chart values
 | Component | Custom Resource | Description |
 |-----------|----------------|-------------|
 | **Dex** | `Dex` | OpenID Connect (OIDC) identity provider with pluggable connectors |
-| **PostgreSQL** | `Postgres` | One PostgreSQL server on Red Hat's hardened image |
+| **PostgreSQL** | `Postgres` | One PostgreSQL server on Stakater's hardened image |
 | **Prometheus** | `Prometheus` | Monitoring and alerting system with time series database |
 | **Kube State Metrics** | `KubeStateMetrics` | Kubernetes object metrics exporter |
 | **OpenCost** | `OpenCost` | Kubernetes cost monitoring and management platform |
@@ -176,7 +176,8 @@ make test-dex
 make test-prometheus
 make test-postgres
 
-# Upgrade MTO's PostgreSQL from the Bitnami chart, on a throwaway kind cluster
+# Upgrade MTO's PostgreSQL from the Bitnami chart, install it fresh, interrupt
+# a first start, and roll back, on a throwaway kind cluster
 make test-postgres-upgrade
 
 # Run tests in parallel
@@ -265,7 +266,7 @@ Each Custom Resource spec is passed directly to the underlying Helm chart. Refer
 
 - [Dex Helm Chart](https://github.com/dexidp/helm-charts/tree/master/charts/dex)
 - [Prometheus Helm Chart](https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus)
-- [PostgreSQL chart](helm-charts/postgresql/README.md) (this repository's own, on Red Hat's hardened image)
+- [PostgreSQL chart](helm-charts/postgresql/README.md) (this repository's own, on Stakater's hardened image)
 - [OpenCost Helm Chart](https://github.com/opencost/opencost-helm-chart)
 - [Kube State Metrics Helm Chart](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-state-metrics)
 

@@ -200,7 +200,7 @@ test-postgres: ## Run only Postgres integration test
 	./tests/run_tests.sh postgres
 
 .PHONY: test-postgres-upgrade
-test-postgres-upgrade: helm-operator ## Upgrade MTO's PostgreSQL from the Bitnami chart to the Red Hat hardened image chart, on a throwaway kind cluster
+test-postgres-upgrade: helm-operator ## Upgrade MTO's PostgreSQL from the Bitnami chart, install it fresh, interrupt a first start and roll back, on a throwaway kind cluster
 	HELM_OPERATOR=$(HELM_OPERATOR) ./tests/upgrade/test_postgres_from_bitnami.sh
 
 .PHONY: test-opencost
