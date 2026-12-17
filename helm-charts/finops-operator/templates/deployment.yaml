@@ -75,6 +75,12 @@ spec:
         resources: {}
         securityContext: {{- toYaml .Values.controllerManager.manager.containerSecurityContext
           | nindent 10 }}
+        startupProbe:
+          failureThreshold: 360
+          httpGet:
+            path: /healthz
+            port: 8081
+          periodSeconds: 10
         volumeMounts:
         - mountPath: /tmp/k8s-webhook-server/serving-certs
           name: webhook-certs

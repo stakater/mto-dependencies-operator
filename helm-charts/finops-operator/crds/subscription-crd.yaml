@@ -53,9 +53,7 @@ spec:
               lifecycle:
                 description: |-
                   Lifecycle allows overriding lifecycle behavior if the Offering permits it.
-                  If both parent and targetRef are set:
-                  - activation requires BOTH (parent active AND target Ready)
-                  - deactivation happens if EITHER stops applying, except parent deactivation is ignored when onParentDeactivate=Orphan
+                  When a parent is set, parent deactivation cascades unless onParentDeactivate=Orphan.
                   Note: onParentDeactivate=Orphan only governs the parent lifecycle link. It does not
                   exempt the subscription from its offering's compatibility requirements: if the deactivating
                   parent was the only active provider of a required offering, the subscription is still
@@ -76,9 +74,8 @@ spec:
                     type: string
                   targetRef:
                     description: |-
-                      TargetRef ties the lifecycle of the subscription to a target resource.
-                      The subscription will not activate until the target status is Ready.
-                      When the target is deleted, the subscription will be deactivated.
+                      Deprecated: TargetRef is ignored and has no effect on the subscription lifecycle.
+                      It is kept only so existing manifests that set it stay valid, and will be removed in a future API version.
                     properties:
                       apiVersion:
                         description: APIVersion is the API version of the target resource.
@@ -142,6 +139,36 @@ spec:
                   usage of this subscription comes.
                 items:
                   properties:
+                    declared:
+                      description: |-
+                        Declared states the usage for one meter instead of measuring it.
+                        Declarable meters are cpuHour, gpuHour, ramGbHour and pvGbHour. The set of declared meters
+                        cannot change after creation, only value can. A declared meter replaces measured usage for that meter.
+                      properties:
+                        meter:
+                          description: 'Meter is the declared meter: cpuHour, gpuHour,
+                            ramGbHour or pvGbHour.'
+                          enum:
+                          - cpuHour
+                          - gpuHour
+                          - ramGbHour
+                          - pvGbHour
+                          type: string
+                        value:
+                          anyOf:
+                          - type: integer
+                          - type: string
+                          description: |-
+                            Value is the level held while the subscription is active, in the meter's unit (cores, GPUs, GiB),
+                            from 0 to 1e9 at milli precision: 80, "0.5", "500m", "1k". A decimal must be quoted or written in
+                            milli form, an unquoted 0.5 is not accepted. Binary suffixes (80Gi) are rejected by the validating
+                            webhook, since the value is already in GiB.
+                          pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
+                          x-kubernetes-int-or-string: true
+                      required:
+                      - meter
+                      - value
+                      type: object
                     labelSelector:
                       description: LabelSelector matches resources by their labels,
                         using standard Kubernetes selector semantics.
@@ -209,10 +236,10 @@ spec:
                       type: string
                   type: object
                   x-kubernetes-validations:
-                  - message: at least one of resourceType, name, namespace, or labelSelector
-                      must be set
-                    rule: has(self.resourceType) || has(self.name) || has(self.namespace)
-                      || has(self.labelSelector)
+                  - message: set declared alone, or without declared at least one
+                      of resourceType, name, namespace, or labelSelector must be set
+                    rule: has(self.declared) != (has(self.resourceType) || has(self.name)
+                      || has(self.__namespace__) || has(self.labelSelector))
                 type: array
             required:
             - offeringRef
@@ -227,10 +254,8 @@ spec:
             description: |-
               SubscriptionStatus defines the observed state of Subscription.
               Non-active subscriptions are ignored by scrape jobs.
-              A subscription becomes active when:
-              - parent.SubscriptionRef is set and the parent is active, and/or
-              - targetRef is set and the target is Ready.
-              Unset references are ignored. If neither reference is set, the subscription activates after spec validation.
+              A subscription becomes active once its offering is ready and, if parent.SubscriptionRef
+              is set, the parent is active. With no parent it activates after spec validation.
               In every case, if the bound offering declares required offerings, activation also requires those to be
               covered by an active subscription elsewhere in the family (see Offering.compatibility).
             properties:
