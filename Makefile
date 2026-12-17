@@ -24,7 +24,7 @@ endif
 # To re-generate a bundle for another specific version without changing the standard setup, you can:
 # - use the VERSION as arg of the bundle target (e.g make bundle VERSION=0.0.3)
 # - use environment variables to overwrite this value (e.g export VERSION=0.0.3)
-VERSION ?= 0.0.16
+VERSION ?= 0.1.17
 OPERATOR_NAME ?= mto-dependencies-operator
 CATALOG_DIR_PATH ?= catalog
 DOCKER_REPO_BASE ?= ghcr.io/stakater
@@ -477,12 +477,12 @@ update-operator-hub-image-digest: ## Update image digest
 HELM_CHARTS_DIR ?= helm-charts
 
 # finops-operator chart pull configuration
-FINOPS_OPERATOR_VERSION ?= 0.2.0
+FINOPS_OPERATOR_VERSION ?= 0.2.1
 FINOPS_OPERATOR_CHART   ?= oci://ghcr.io/stakater/public/charts/finops-operator
 FINOPS_OPERATOR_IMAGE   ?= ghcr.io/stakater/public/finops-operator
-FINOPS_OPERATOR_TAG     ?= v0.2.0
+FINOPS_OPERATOR_TAG     ?= v0.2.1
 FINOPS_GATEWAY_IMAGE    ?= ghcr.io/stakater/public/finops-gateway
-FINOPS_GATEWAY_TAG      ?= v0.1.7
+FINOPS_GATEWAY_TAG      ?= v0.1.11
 
 # template-operator-v2 chart pull configuration
 TEMPLATE_OPERATOR_V2_VERSION ?= 0.0.8
