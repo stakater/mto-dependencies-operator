@@ -95,6 +95,9 @@ spec:
             - currency
             - valuationMode
             type: object
+            x-kubernetes-validations:
+            - message: rates is required when valuationMode is currency
+              rule: self.valuationMode != 'currency' || has(self.rates)
           status:
             description: PriceBookStatus defines the observed state of PriceBook
             properties:
