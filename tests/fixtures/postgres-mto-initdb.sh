@@ -1,0 +1,15 @@
+# MTO's initdb.sh, as tenant-operator puts it in the Secret (pkg/constants PostgresqlInitdbScript).
+PGPASSWORD='godseye' psql -v ON_ERROR_STOP=1 --username mto <<-EOSQL 
+CREATE USER casbin WITH PASSWORD 'godseye'; 
+ALTER USER casbin WITH SUPERUSER; 
+CREATE USER dex WITH PASSWORD 'godseye'; 
+CREATE DATABASE dex OWNER dex; 
+CREATE DATABASE finopsdb; 
+GRANT ALL PRIVILEGES ON DATABASE finopsdb TO mto; 
+\connect dex 
+GRANT ALL ON SCHEMA public TO dex; 
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO dex; 
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO dex; 
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO dex; 
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO dex; 
+EOSQL
