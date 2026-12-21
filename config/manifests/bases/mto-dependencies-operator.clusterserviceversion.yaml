@@ -48,9 +48,6 @@ spec:
   maturity: alpha
   provider:
     name: Stakater
-  # Images the operator deploys, so that OLM mirrors them for disconnected
-  # clusters (oc-mirror reads relatedImages). By digest. Stakater Hardened
-  # Images: https://stakater.github.io/hardened-images/
   relatedImages:
   - image: placeholder
     name: mto-dependencies-operator

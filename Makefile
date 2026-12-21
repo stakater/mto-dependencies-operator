@@ -92,7 +92,7 @@ CONTAINER_TOOL ?= docker
 IMG ?= $(IMAGE_TAG_BASE):v$(VERSION)$(GIT_TAG)
 
 # Image URL to use all building/pushing image targets
-IMAGE_DIGEST ?= sha256:d178824a98509ee4b739a814727fd6695bdf06fcc9e37d5e5cb76198e58ea075
+IMAGE_DIGEST ?= sha256:7f3c793443b1795e82e30d884b5c5ce0eae94079cca2e04389ba50aae5021f97
 OPERATOR_HUB_IMG ?= $(OPERATOR_HUB_IMAGE_TAG_BASE)@$(IMAGE_DIGEST)
 
 # Image the bundle's CSV runs. A release bundle pins the certified digest. A
